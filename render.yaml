@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: go-hn-live
+    env: go
+    plan: free
+    buildCommand: |
+      if [ ! -f go.mod ]; then
+        go mod init hn-live
+      fi
+      go mod tidy
+      go build -o hn-live .
+    startCommand: ./hn-live
